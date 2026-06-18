@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  email       String   @unique
+  password    String
+  name        String
+  fullName    String?
+  description String?
+  experience  String?
+  age         Int?
+  role        String   @default("USER") // "USER" or "ADMIN"
+  plan        String   @default("Basic") // "Basic", "Standard", "Premium"
+  planSeized  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Settings {
+  id          Int      @id @default(autoincrement())
+  contactEmail String  @default("info@merchtradetsdb.com")
+  phone        String?
+}

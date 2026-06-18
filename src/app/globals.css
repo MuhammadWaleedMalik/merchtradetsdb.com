@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  /* Override Tailwind emerald scale to map to #4882C0 Steel Blue tints */
+  --color-emerald-50: #f0f6fc;
+  --color-emerald-100: #e1edf8;
+  --color-emerald-200: #c2daf1;
+  --color-emerald-300: #94bee5;
+  --color-emerald-400: #619bd5;
+  --color-emerald-500: #4882c0; /* Core Brand Blue */
+  --color-emerald-600: #3b71ab; /* Button Primary */
+  --color-emerald-700: #2e5b8d; /* Hover Dark */
+  --color-emerald-800: #264b73;
+  --color-emerald-900: #213f5f;
+  --color-emerald-950: #15273c; /* Banner Base Dark */
+
+  /* Override Tailwind green scale as well to protect all occurrences */
+  --color-green-50: #f0f6fc;
+  --color-green-100: #e1edf8;
+  --color-green-200: #c2daf1;
+  --color-green-300: #94bee5;
+  --color-green-400: #619bd5;
+  --color-green-500: #4882c0;
+  --color-green-600: #3b71ab;
+  --color-green-700: #2e5b8d;
+  --color-green-800: #264b73;
+  --color-green-900: #213f5f;
+  --color-green-950: #15273c;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Custom interactive transitions and micro-animations */
+.transition-custom {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
