@@ -87,7 +87,7 @@ export default function LoginPage() {
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
                   <FiMail className="h-4 w-4" />
                 </div>
-                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm font-medium text-slate-800 outline-hidden transition-all focus:border-emerald-500 focus:bg-white focus:ring-1 focus:ring-emerald-500" />
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" className="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-4 text-sm font-medium text-slate-800 outline-hidden transition-all focus:border-emerald-500 focus:bg-white focus:ring-1 focus:ring-emerald-500" />
               </div>
             </div>
 
