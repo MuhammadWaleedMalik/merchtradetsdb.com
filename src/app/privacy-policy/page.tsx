@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
 
           <h2 className="text-base font-bold text-slate-900">5. GDPR & CCPA Compliance Rights</h2>
           <p>
-            Under European Union GDPR and California CCPA regulations, you hold the right to request a full report of your statistical analytical logs, update account credentials, or demand the absolute erasure of your profile. Please contact our data protection desk at `merchtradetsdb@info.com`.
+            Under European Union GDPR and California CCPA regulations, you hold the right to request a full report of your statistical analytical logs, update account credentials, or demand the absolute erasure of your profile. Please contact our data protection desk at `contact@merchtradetsdb.invalid`.
           </p>
         </div>
 
