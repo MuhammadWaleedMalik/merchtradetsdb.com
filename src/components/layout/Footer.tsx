@@ -78,7 +78,7 @@ export default function Footer() {
               <span className="text-[14px]">Privacy Policy</span>
             </Link>
             <a
-              href="mailto:info@merchtradetsdb.com"
+              href="mailto:merchtradetsdb@info.com"
               className="flex items-center gap-3 transition-colors hover:text-slate-900"
             >
               <FiMail className="h-4.5 w-4.5 text-slate-400" />

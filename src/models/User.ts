@@ -10,6 +10,7 @@ export interface IUser extends Document {
   age?: number;
   role: string;
   plan: string;
+  planMode?: 'demo';
   planSeized: boolean;
   createdAt: Date;
 }
@@ -24,6 +25,7 @@ const UserSchema: Schema = new Schema({
   age: { type: Number },
   role: { type: String, default: 'USER' },
   plan: { type: String, default: 'Basic' },
+  planMode: { type: String, enum: ['demo'] },
   planSeized: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now },
 });

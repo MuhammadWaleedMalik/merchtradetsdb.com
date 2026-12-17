@@ -10,7 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "MerchTradetsDb | Global Trade Statistics & Macroeconomic Database",
+  icons: {"icon":"/merchtradetsdb.png"},
+
+  title: "merchtradetsdb",
   description: "Access over 1 billion international merchandise trade time series, export-import databases, HS code classifications, and interactive statistical query builders.",
 };
 

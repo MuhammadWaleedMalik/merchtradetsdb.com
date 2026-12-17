@@ -1,42 +1,38 @@
 import { NextResponse } from 'next/server';
-import jwt from 'jsonwebtoken';
-import { cookies } from 'next/headers';
+import { checkoutError, demoPlan, invalidPlan, plans, signIn } from '@/lib/demo-checkout';
 import connectDB from '@/lib/db';
 import User from '@/models/User';
 
-export async function POST(req: Request) {
+import { cookies } from 'next/headers';
+import jwt from 'jsonwebtoken';
+
+async function session(cookieName: string) {
+  const token = (await cookies()).get(cookieName)?.value;
+  const secret = process.env.JWT_SECRET;
+  if (!token || !secret) return null;
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get('token')?.value;
+    const claims = jwt.verify(token, secret, { algorithms: ['HS256'] });
+    return typeof claims === 'string' ? null : claims;
+  } catch {
+    return null;
+  }
+}
 
-    if (!token) {
-      return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
-    }
 
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as any;
-
-    if (decoded.role === 'ADMIN') {
-      return NextResponse.json({ error: 'Admin cannot checkout packages' }, { status: 400 });
-    }
-
-    const { plan, cardNumber, expiry, cvc } = await req.json();
-
-    if (!plan || !cardNumber || !expiry || !cvc) {
-      return NextResponse.json({ error: 'All fields are required' }, { status: 400 });
-    }
-
+export async function POST(request: Request) {
+  try {
+    const plan = await demoPlan(request);
+    if (!plan) return invalidPlan();
+    const claims = await session('token');
+    if (!claims || claims.role === 'ADMIN' || typeof claims.userId !== 'string') return signIn();
     await connectDB();
-    const user = await User.findById(decoded.userId);
-    
-    if (!user) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
-    }
-
-    user.plan = plan;
+    const user = await User.findById(claims.userId);
+    if (!user || user.role === 'ADMIN') return signIn();
+    user.plan = plans[plan];
+    user.planMode = 'demo';
     await user.save();
-
-    return NextResponse.json({ message: 'Plan updated successfully', plan: user.plan });
-  } catch (error) {
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ demo: true, plan: user.plan });
+  } catch {
+    return checkoutError();
   }
 }
